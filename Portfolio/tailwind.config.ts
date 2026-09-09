@@ -13,17 +13,17 @@ const config: Config = {
       },
       colors: {
         // Custom palette
-        'bg-primary': '#fafaf8',
-        'bg-secondary': '#f0ede8',
+        'bg-primary': '#efefeb',
+        'bg-secondary': '#e5e2dc',
         'bg-dark': '#08090b',
         'surface-dark': '#111318',
         'surface-light': '#f5f5f0',
         'accent-green': '#8b9a6e',
         'accent-blue': '#c5d3e8',
         'accent-beige': '#d6ddd0',
-        'text-dark': '#1a1a1a',
+        'text-dark': '#0d0d0d',
         'text-light': '#f5f5f5',
-        'text-muted': '#9298a5',
+        'text-muted': '#6b7280',
       },
       animation: {
         'fade-in': 'fadeIn 0.6s ease-out',
