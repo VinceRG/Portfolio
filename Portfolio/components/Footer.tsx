@@ -5,25 +5,25 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-slate-950/50 border-t border-slate-800 mt-20">
+    <footer className="bg-bg-secondary/50 border-t border-accent-green/10 mt-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Brand */}
           <div>
-            <h3 className="text-white font-bold text-lg mb-4">Vince Gonato</h3>
-            <p className="text-slate-400 text-sm">
+            <h3 className="text-text-dark font-display font-black text-lg mb-2">VINCE</h3>
+            <p className="text-text-muted text-sm">
               Backend Engineer • ML Systems • IoT Developer
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-white font-semibold mb-4">Quick Links</h4>
+            <h4 className="text-text-dark font-display font-black mb-4 text-sm uppercase">Links</h4>
             <ul className="space-y-2">
               <li>
                 <Link
                   href="/"
-                  className="text-slate-400 hover:text-blue-400 transition text-sm"
+                  className="text-text-muted hover:text-accent-green transition-smooth text-sm"
                 >
                   Home
                 </Link>
@@ -31,7 +31,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/projects"
-                  className="text-slate-400 hover:text-blue-400 transition text-sm"
+                  className="text-text-muted hover:text-accent-green transition-smooth text-sm"
                 >
                   Projects
                 </Link>
@@ -39,7 +39,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/#about"
-                  className="text-slate-400 hover:text-blue-400 transition text-sm"
+                  className="text-text-muted hover:text-accent-green transition-smooth text-sm"
                 >
                   About
                 </Link>
@@ -49,14 +49,14 @@ export default function Footer() {
 
           {/* Social Links */}
           <div>
-            <h4 className="text-white font-semibold mb-4">Connect</h4>
+            <h4 className="text-text-dark font-display font-black mb-4 text-sm uppercase">Social</h4>
             <ul className="space-y-2">
               <li>
                 <a
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-slate-400 hover:text-blue-400 transition text-sm"
+                  className="text-text-muted hover:text-accent-green transition-smooth text-sm"
                 >
                   GitHub
                 </a>
@@ -64,7 +64,7 @@ export default function Footer() {
               <li>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="text-slate-400 hover:text-blue-400 transition text-sm"
+                  className="text-text-muted hover:text-accent-green transition-smooth text-sm"
                 >
                   Email
                 </a>
@@ -72,7 +72,7 @@ export default function Footer() {
               <li>
                 <a
                   href={`tel:${profile.phone}`}
-                  className="text-slate-400 hover:text-blue-400 transition text-sm"
+                  className="text-text-muted hover:text-accent-green transition-smooth text-sm"
                 >
                   Phone
                 </a>
@@ -82,10 +82,10 @@ export default function Footer() {
 
           {/* CTA */}
           <div>
-            <h4 className="text-white font-semibold mb-4">Let's Work</h4>
+            <h4 className="text-text-dark font-display font-black mb-4 text-sm uppercase">Work</h4>
             <a
               href={`mailto:${profile.email}`}
-              className="inline-block px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition font-medium text-sm"
+              className="inline-block px-4 py-2 bg-text-dark text-bg-primary rounded hover:bg-accent-green transition-smooth font-medium text-sm"
             >
               Get in Touch
             </a>
@@ -93,8 +93,8 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <div className="border-t border-slate-800 pt-8">
-          <p className="text-slate-500 text-sm text-center">
+        <div className="border-t border-accent-green/10 pt-8">
+          <p className="text-text-muted text-xs text-center">
             © {currentYear} Vince Russel H. Gonato. All rights reserved.
           </p>
         </div>

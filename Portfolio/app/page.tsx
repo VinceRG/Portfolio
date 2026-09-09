@@ -5,114 +5,133 @@ import { projects } from "@/data/projects";
 
 export default function Home() {
   const featuredProjects = projects.filter((p) => p.featured);
+  const allProjects = projects;
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-bg-primary">
       {/* HERO SECTION */}
-      <section className="px-4 py-20 max-w-4xl mx-auto">
-        <div className="flex flex-col md:flex-row gap-8 items-start">
-          {/* Profile Image */}
-          <div className="flex-shrink-0">
-            <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-xl overflow-hidden border-2 border-blue-400/30 hover:border-blue-400/60 transition">
-              <div className="w-full h-full bg-gradient-to-br from-blue-400/20 to-slate-700 flex items-center justify-center">
-                <span className="text-slate-400">Profile Photo</span>
-              </div>
+      <section className="px-4 py-20 md:py-32 max-w-6xl mx-auto">
+        <div className="space-y-8">
+          <div className="space-y-6 animate-fade-in">
+            <div className="inline-block">
+              <p className="text-xs font-display tracking-widest text-text-muted uppercase">
+                CS STUDENT & SOFTWARE DEVELOPER
+              </p>
             </div>
+            
+            <h1 className="text-5xl md:text-7xl font-display text-text-dark leading-tight">
+              Hello, I'm <span className="text-accent-green">{profile.name}</span>
+            </h1>
+
+            <p className="text-lg md:text-xl text-text-muted max-w-2xl leading-relaxed">
+              I build intelligent, practical software that solves real-world problems. 
+              Specializing in backend engineering, machine learning, and IoT systems.
+            </p>
           </div>
 
-          {/* Hero Text */}
-          <div className="flex-1">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">
-              {profile.name}
-            </h1>
-            <p className="text-xl md:text-2xl text-blue-400 font-semibold mb-4">
-              {profile.title}
-            </p>
-            <p className="text-base md:text-lg text-slate-300 max-w-2xl mb-8 leading-relaxed">
-              {profile.bio}
-            </p>
+          {/* CTA Buttons */}
+          <div className="flex flex-wrap gap-4 pt-4 animate-fade-in-delay-1">
+            <a
+              href="/projects"
+              className="px-6 py-3 bg-text-dark text-bg-primary font-semibold hover:bg-accent-green transition-smooth rounded"
+            >
+              View My Work
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              className="px-6 py-3 border-2 border-text-dark text-text-dark font-semibold hover:bg-text-dark hover:text-bg-primary transition-smooth rounded"
+            >
+              Get in Touch
+            </a>
+          </div>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-4">
+          {/* Social Links */}
+          <div className="flex gap-6 pt-8 animate-fade-in-delay-2">
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-text-muted hover:text-accent-green transition-smooth"
+            >
+              GitHub
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              className="text-text-muted hover:text-accent-green transition-smooth"
+            >
+              Email
+            </a>
+            {profile.linkedin && (
               <a
-                href={`mailto:${profile.email}`}
-                className="px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition"
-              >
-                Get in Touch
-              </a>
-              <Link
-                href="/projects"
-                className="px-6 py-3 bg-slate-700 text-white rounded-lg font-semibold hover:bg-slate-600 transition border border-slate-600"
-              >
-                See All Projects
-              </Link>
-              <a
-                href={profile.github}
+                href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 bg-slate-800 text-slate-300 rounded-lg font-semibold hover:text-blue-400 hover:bg-slate-700 transition border border-slate-700"
+                className="text-text-muted hover:text-accent-green transition-smooth"
               >
-                GitHub
+                LinkedIn
               </a>
-            </div>
+            )}
           </div>
         </div>
       </section>
 
+      {/* SECTION DIVIDER */}
+      <div className="section-divider my-20"></div>
+
       {/* FEATURED PROJECTS SECTION */}
-      <section className="px-4 py-16 max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-12">
-          Featured Work
-        </h2>
+      <section className="px-4 py-20 max-w-6xl mx-auto">
+        <div className="mb-16">
+          <h2 className="text-xs font-display tracking-widest text-text-muted uppercase mb-4">
+            02 — SELECTED WORK
+          </h2>
+          <h2 className="text-4xl md:text-5xl font-display text-text-dark">
+            Featured Projects
+          </h2>
+        </div>
 
         {featuredProjects.length > 0 ? (
-          <div className="grid gap-8">
+          <div className="space-y-16">
             {featuredProjects.map((project, index) => (
               <Link
                 key={project.id}
                 href={`/projects/${project.id}`}
-                className="group"
+                className="group block"
               >
-                <div className="bg-slate-800/50 rounded-lg overflow-hidden hover:bg-slate-800 hover:shadow-xl hover:shadow-blue-500/20 transition-all border border-slate-700/50 hover:border-blue-500/50">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
-                    {/* Project Image */}
-                    <div className="relative h-64 md:h-80 rounded-lg overflow-hidden bg-slate-900 order-2 md:order-1">
-                      <div className="w-full h-full bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center">
-                        <span className="text-slate-500">
-                          [Project Screenshot]
-                        </span>
-                      </div>
+                <div className="space-y-6 transition-smooth hover:opacity-75">
+                  {/* Project Header */}
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3">
+                      <span className="text-xs font-display tracking-widest text-accent-green uppercase">
+                        {project.status}
+                      </span>
+                      <div className="h-px flex-1 bg-text-muted/20"></div>
                     </div>
+                    <h3 className="text-3xl md:text-4xl font-display text-text-dark group-hover:text-accent-green transition-smooth">
+                      {project.title}
+                    </h3>
+                    <p className="text-lg text-text-muted">
+                      {project.subtitle}
+                    </p>
+                  </div>
 
-                    {/* Project Info */}
-                    <div className="flex flex-col justify-between order-1 md:order-2">
-                      <div>
-                        <div className="flex items-center gap-2 mb-3">
-                          <p className="text-sm text-blue-400 font-semibold bg-blue-400/10 px-3 py-1 rounded-full">
-                            {project.status}
-                          </p>
-                        </div>
-                        <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 group-hover:text-blue-400 transition">
-                          {project.title}
-                        </h3>
-                        <p className="text-slate-400 mb-4 font-medium">
-                          {project.subtitle}
-                        </p>
-                        <p className="text-slate-300 mb-6 leading-relaxed">
-                          {project.solution}
-                        </p>
-                      </div>
+                  {/* Project Description & Image Grid */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+                    {/* Description */}
+                    <div>
+                      <p className="text-text-dark leading-relaxed mb-6">
+                        {project.solution}
+                      </p>
 
                       {/* Tech Stack */}
-                      <div>
-                        <p className="text-sm text-slate-400 mb-3 font-medium">
+                      <div className="space-y-3 mb-8">
+                        <p className="text-xs font-display tracking-widest text-text-muted uppercase">
                           Tech Stack
                         </p>
-                        <div className="flex flex-wrap gap-2 mb-6">
-                          {project.techStack.slice(0, 6).map((tech) => (
+                        <div className="flex flex-wrap gap-2">
+                          {project.techStack.slice(0, 5).map((tech) => (
                             <span
                               key={tech}
-                              className="px-3 py-1 bg-slate-700/50 text-slate-300 text-xs rounded-full border border-slate-600/50 hover:border-blue-500/50 transition"
+                              className="px-3 py-1 bg-accent-beige/50 text-text-dark text-xs rounded font-medium"
                             >
                               {tech}
                             </span>
@@ -120,168 +139,213 @@ export default function Home() {
                         </div>
                       </div>
 
-                      {/* View Project Link */}
-                      <p className="text-blue-400 group-hover:text-blue-300 font-semibold flex items-center gap-2">
-                        View Project{" "}
-                        <span className="group-hover:translate-x-1 transition">
-                          →
-                        </span>
+                      {/* View Link */}
+                      <p className="text-accent-green font-semibold flex items-center gap-2 group-hover:gap-3 transition-smooth">
+                        View Project <span>→</span>
                       </p>
                     </div>
+
+                    {/* Project Image */}
+                    <div className="relative h-64 md:h-80 rounded-lg overflow-hidden bg-bg-secondary">
+                      <div className="w-full h-full bg-gradient-to-br from-accent-beige/20 to-accent-blue/20 flex items-center justify-center group-hover:from-accent-beige/30 group-hover:to-accent-blue/30 transition-smooth">
+                        <span className="text-text-muted text-center">
+                          [Project Preview]
+                        </span>
+                      </div>
+                    </div>
                   </div>
+
+                  {/* Divider */}
+                  <div className="section-divider"></div>
                 </div>
               </Link>
             ))}
           </div>
         ) : (
-          <p className="text-slate-400">No featured projects yet.</p>
+          <p className="text-text-muted">No featured projects yet.</p>
         )}
       </section>
 
-      {/* TECH SKILLS SECTION */}
-      <section className="px-4 py-16 bg-slate-800/30 border-y border-slate-700/50 mt-12">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-12">
-            Technical Skills
+      {/* ABOUT SECTION */}
+      <section id="about" className="px-4 py-20 max-w-6xl mx-auto">
+        <div className="mb-16">
+          <h2 className="text-xs font-display tracking-widest text-text-muted uppercase mb-4">
+            03 — ABOUT ME
           </h2>
+          <h2 className="text-4xl md:text-5xl font-display text-text-dark">
+            Who I Am
+          </h2>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Languages */}
-            <div>
-              <h3 className="text-lg font-bold text-blue-400 mb-4 flex items-center gap-2">
-                <span className="text-2xl">💻</span> Languages
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {techSkills.languages.map((lang) => (
-                  <span
-                    key={lang}
-                    className="px-3 py-1 bg-slate-700/50 text-slate-300 text-sm rounded-full border border-slate-600/50 hover:border-blue-500/50 transition"
-                  >
-                    {lang}
-                  </span>
-                ))}
-              </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
+          {/* Text */}
+          <div className="space-y-6 text-lg text-text-dark leading-relaxed">
+            <p>
+              I'm a 4th-year Computer Science student at Pamantasan ng Lungsod ng Pasig, 
+              focused on building practical, real-world software.
+            </p>
+            <p>
+              I enjoy working across full-stack development, machine learning, IoT systems, 
+              and system design. I prefer solving actual problems over building for the sake of it.
+            </p>
+            <p>
+              When I'm not coding, I'm learning new tools, reading about system design, 
+              or thinking about how technology can solve problems better.
+            </p>
+
+            <div className="pt-6">
+              <a
+                href={profile.resumeUrl || '#'}
+                className="inline-block px-6 py-3 bg-text-dark text-bg-primary font-semibold hover:bg-accent-green transition-smooth rounded"
+              >
+                Download CV
+              </a>
             </div>
+          </div>
 
-            {/* Frameworks */}
-            <div>
-              <h3 className="text-lg font-bold text-blue-400 mb-4 flex items-center gap-2">
-                <span className="text-2xl">🔧</span> Frameworks & Tools
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {techSkills.frameworks.map((framework) => (
-                  <span
-                    key={framework}
-                    className="px-3 py-1 bg-slate-700/50 text-slate-300 text-sm rounded-full border border-slate-600/50 hover:border-blue-500/50 transition"
-                  >
-                    {framework}
-                  </span>
-                ))}
-              </div>
+          {/* Stats */}
+          <div className="grid grid-cols-3 gap-8">
+            <div className="space-y-2">
+              <p className="text-4xl font-display text-accent-green">03+</p>
+              <p className="text-sm text-text-muted">Years Learning</p>
             </div>
-
-            {/* Databases */}
-            <div>
-              <h3 className="text-lg font-bold text-blue-400 mb-4 flex items-center gap-2">
-                <span className="text-2xl">🗄️</span> Databases
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {techSkills.databases.map((db) => (
-                  <span
-                    key={db}
-                    className="px-3 py-1 bg-slate-700/50 text-slate-300 text-sm rounded-full border border-slate-600/50 hover:border-blue-500/50 transition"
-                  >
-                    {db}
-                  </span>
-                ))}
-              </div>
+            <div className="space-y-2">
+              <p className="text-4xl font-display text-accent-green">06</p>
+              <p className="text-sm text-text-muted">Projects Shipped</p>
             </div>
-
-            {/* Tools */}
-            <div>
-              <h3 className="text-lg font-bold text-blue-400 mb-4 flex items-center gap-2">
-                <span className="text-2xl">⚡</span> Dev Tools
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {techSkills.tools.map((tool) => (
-                  <span
-                    key={tool}
-                    className="px-3 py-1 bg-slate-700/50 text-slate-300 text-sm rounded-full border border-slate-600/50 hover:border-blue-500/50 transition"
-                  >
-                    {tool}
-                  </span>
-                ))}
-              </div>
+            <div className="space-y-2">
+              <p className="text-4xl font-display text-accent-green">∞</p>
+              <p className="text-sm text-text-muted">Still Learning</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* STRENGTHS SECTION */}
-      <section id="about" className="px-4 py-16 max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-12">
-          What I Bring to a Team
-        </h2>
+      {/* SECTION DIVIDER */}
+      <div className="section-divider my-20"></div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {profile.strengths.map((strength, idx) => (
+      {/* SKILLS SECTION */}
+      <section id="skills" className="px-4 py-20 max-w-6xl mx-auto">
+        <div className="mb-16">
+          <h2 className="text-xs font-display tracking-widest text-text-muted uppercase mb-4">
+            04 — TECHNOLOGIES
+          </h2>
+          <h2 className="text-4xl md:text-5xl font-display text-text-dark">
+            What I Use
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
+          {/* Development */}
+          <div className="space-y-4">
+            <h3 className="text-lg font-display text-text-dark">Development</h3>
+            <div className="flex flex-wrap gap-2">
+              {techSkills.languages.concat(techSkills.frameworks).map((tech) => (
+                <span
+                  key={tech}
+                  className="px-3 py-1 bg-accent-beige/50 text-text-dark text-sm rounded"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Data & AI */}
+          <div className="space-y-4">
+            <h3 className="text-lg font-display text-text-dark">Data & AI</h3>
+            <div className="flex flex-wrap gap-2">
+              {['Random Forest', 'scikit-learn', 'PyTorch', 'Transformers', 'SQL', 'PostgreSQL'].map((tech) => (
+                <span
+                  key={tech}
+                  className="px-3 py-1 bg-accent-blue/30 text-text-dark text-sm rounded"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Tools */}
+          <div className="space-y-4">
+            <h3 className="text-lg font-display text-text-dark">Tools</h3>
+            <div className="flex flex-wrap gap-2">
+              {techSkills.tools.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-3 py-1 bg-accent-beige/30 text-text-dark text-sm rounded"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Hardware & IoT */}
+          <div className="space-y-4">
+            <h3 className="text-lg font-display text-text-dark">Hardware & IoT</h3>
+            <div className="flex flex-wrap gap-2">
+              {['Arduino', 'Bluetooth', 'Sensors', 'PWM Control', 'Embedded Systems', 'C++'].map((tech) => (
+                <span
+                  key={tech}
+                  className="px-3 py-1 bg-accent-green/20 text-text-dark text-sm rounded"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION DIVIDER */}
+      <div className="section-divider my-20"></div>
+
+      {/* EDUCATION SECTION */}
+      <section className="px-4 py-20 max-w-6xl mx-auto">
+        <div className="mb-16">
+          <h2 className="text-xs font-display tracking-widest text-text-muted uppercase mb-4">
+            05 — EDUCATION
+          </h2>
+          <h2 className="text-4xl md:text-5xl font-display text-text-dark">
+            Background
+          </h2>
+        </div>
+
+        <div className="space-y-8">
+          {education.map((edu, idx) => (
             <div
               key={idx}
-              className="bg-slate-800/30 border border-slate-700/50 p-6 rounded-lg hover:bg-slate-800/50 hover:border-blue-500/50 transition group"
+              className="border-l-2 border-accent-green pl-6 py-2"
             >
-              <div className="text-3xl mb-3 group-hover:scale-110 transition">
-                {strength.icon}
-              </div>
-              <h3 className="text-lg font-bold text-blue-400 mb-2 group-hover:text-blue-300 transition">
-                {strength.title}
-              </h3>
-              <p className="text-slate-300 text-sm leading-relaxed">
-                {strength.description}
-              </p>
+              <h3 className="text-xl font-display text-text-dark">{edu.school}</h3>
+              <p className="text-accent-green font-semibold">{edu.degree}</p>
+              <p className="text-text-muted text-sm">{edu.year}</p>
+              {edu.highlights && (
+                <p className="text-text-dark mt-2 flex items-center gap-2">
+                  <span className="text-accent-green">✓</span> {edu.highlights}
+                </p>
+              )}
             </div>
           ))}
         </div>
       </section>
 
-      {/* EDUCATION SECTION */}
-      <section className="px-4 py-16 bg-slate-800/30 border-y border-slate-700/50">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-12">
-            Education
-          </h2>
-
-          <div className="space-y-6">
-            {education.map((edu, idx) => (
-              <div
-                key={idx}
-                className="border-l-4 border-blue-500 pl-6 py-2 hover:border-blue-400 transition"
-              >
-                <h3 className="text-xl font-bold text-white">{edu.school}</h3>
-                <p className="text-blue-400 font-semibold">{edu.degree}</p>
-                <p className="text-slate-400 text-sm">{edu.year}</p>
-                {edu.highlights && (
-                  <p className="text-slate-300 mt-2 flex items-center gap-2">
-                    <span className="text-blue-400">✓</span> {edu.highlights}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* SECTION DIVIDER */}
+      <div className="section-divider my-20"></div>
 
       {/* CTA SECTION */}
       <section className="px-4 py-20 max-w-4xl mx-auto text-center">
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+        <h2 className="text-4xl md:text-5xl font-display text-text-dark mb-6">
           Let's Build Something
         </h2>
-        <p className="text-lg text-slate-300 mb-8 max-w-2xl mx-auto">
-          Open to: {profile.openToRoles.join(" • ")}
+        <p className="text-lg text-text-muted mb-12 max-w-2xl mx-auto">
+          I'm open to opportunities in backend engineering, machine learning, and IoT development.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <a
             href={`mailto:${profile.email}`}
-            className="inline-block px-8 py-4 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition text-lg"
+            className="px-8 py-4 bg-text-dark text-bg-primary font-semibold hover:bg-accent-green transition-smooth rounded text-lg"
           >
             Email Me
           </a>
@@ -289,7 +353,7 @@ export default function Home() {
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block px-8 py-4 bg-slate-700 text-white rounded-lg font-semibold hover:bg-slate-600 transition text-lg border border-slate-600"
+            className="px-8 py-4 border-2 border-text-dark text-text-dark font-semibold hover:bg-text-dark hover:text-bg-primary transition-smooth rounded text-lg"
           >
             View GitHub
           </a>

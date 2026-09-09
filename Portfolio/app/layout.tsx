@@ -41,7 +41,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-gradient-to-b from-slate-950 to-slate-900 text-slate-100">
+      <body className="bg-bg-primary text-text-dark">
         <Navbar />
         <main className="min-h-screen">{children}</main>
         <Footer />

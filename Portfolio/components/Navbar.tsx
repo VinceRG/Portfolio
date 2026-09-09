@@ -7,42 +7,42 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+    <nav className="sticky top-0 z-50 bg-bg-primary/95 backdrop-blur-sm border-b border-accent-green/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-14">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2 group">
-            <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">VG</span>
+            <div className="w-7 h-7 bg-accent-green rounded-sm flex items-center justify-center">
+              <span className="text-bg-primary font-display font-black text-xs">VG</span>
             </div>
-            <span className="text-white font-bold hidden sm:inline group-hover:text-blue-400 transition">
-              Vince
+            <span className="text-text-dark font-display font-black text-sm hidden sm:inline group-hover:text-accent-green transition-smooth">
+              VINCE
             </span>
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-12">
             <Link
               href="/"
-              className="text-slate-300 hover:text-blue-400 transition font-medium"
-            >
-              Home
-            </Link>
-            <Link
-              href="/projects"
-              className="text-slate-300 hover:text-blue-400 transition font-medium"
-            >
-              Projects
-            </Link>
-            <Link
-              href="/#about"
-              className="text-slate-300 hover:text-blue-400 transition font-medium"
+              className="text-text-muted hover:text-text-dark transition-smooth font-medium text-sm"
             >
               About
             </Link>
+            <Link
+              href="/projects"
+              className="text-text-muted hover:text-text-dark transition-smooth font-medium text-sm"
+            >
+              Work
+            </Link>
+            <Link
+              href="/#skills"
+              className="text-text-muted hover:text-text-dark transition-smooth font-medium text-sm"
+            >
+              Skills
+            </Link>
             <a
               href="mailto:vincegonato48@gmail.com"
-              className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition font-medium"
+              className="px-4 py-2 bg-text-dark text-bg-primary rounded hover:bg-accent-green transition-smooth font-medium text-sm"
             >
               Contact
             </a>
@@ -50,11 +50,11 @@ export default function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-slate-300 hover:text-blue-400 transition"
+            className="md:hidden text-text-muted hover:text-text-dark transition-smooth"
             onClick={() => setIsOpen(!isOpen)}
           >
             <svg
-              className="w-6 h-6"
+              className="w-5 h-5"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -71,31 +71,31 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden pb-4 space-y-2 border-t border-slate-800 pt-4">
+          <div className="md:hidden pb-4 space-y-1 border-t border-accent-green/10 pt-4">
             <Link
               href="/"
-              className="block px-4 py-2 text-slate-300 hover:bg-slate-800 hover:text-blue-400 rounded transition"
-              onClick={() => setIsOpen(false)}
-            >
-              Home
-            </Link>
-            <Link
-              href="/projects"
-              className="block px-4 py-2 text-slate-300 hover:bg-slate-800 hover:text-blue-400 rounded transition"
-              onClick={() => setIsOpen(false)}
-            >
-              Projects
-            </Link>
-            <Link
-              href="/#about"
-              className="block px-4 py-2 text-slate-300 hover:bg-slate-800 hover:text-blue-400 rounded transition"
+              className="block px-4 py-2 text-text-muted hover:text-text-dark hover:bg-accent-beige/30 rounded transition-smooth text-sm"
               onClick={() => setIsOpen(false)}
             >
               About
             </Link>
+            <Link
+              href="/projects"
+              className="block px-4 py-2 text-text-muted hover:text-text-dark hover:bg-accent-beige/30 rounded transition-smooth text-sm"
+              onClick={() => setIsOpen(false)}
+            >
+              Work
+            </Link>
+            <Link
+              href="/#skills"
+              className="block px-4 py-2 text-text-muted hover:text-text-dark hover:bg-accent-beige/30 rounded transition-smooth text-sm"
+              onClick={() => setIsOpen(false)}
+            >
+              Skills
+            </Link>
             <a
               href="mailto:vincegonato48@gmail.com"
-              className="block px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition font-medium"
+              className="block px-4 py-2 bg-text-dark text-bg-primary rounded hover:bg-accent-green transition-smooth font-medium text-sm"
             >
               Contact
             </a>
