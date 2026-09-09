@@ -78,3 +78,23 @@ h3 {
   height: 1px;
   background: linear-gradient(to right, transparent, rgba(139, 154, 110, 0.2), transparent);
 }
+
+/* Scroll animation states */
+.opacity-0 {
+  opacity: 0;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
