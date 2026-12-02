@@ -36,6 +36,7 @@ export const projects: Project[] = [
     ],
     image: "/projects/thesis-dashboard.png",
     github: "https://github.com/VinceRG/THESIS_1",
+    liveDemo: "https://thesis-1-3dql.onrender.com/",
     status: "Active",
     featured: true,
     learnings: [
@@ -99,6 +100,7 @@ export const projects: Project[] = [
     techStack: ["Python", "Google Gemini", "google-genai", "Function calling", "Flask"],
     image: "/projects/clinic-assistant.png",
     github: "https://github.com/VinceRG/THESIS_1",
+    liveDemo: "https://thesis-1-3dql.onrender.com/",
     status: "Actively maintained",
     featured: true,
     learnings: [
