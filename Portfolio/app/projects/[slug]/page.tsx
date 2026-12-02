@@ -89,6 +89,16 @@ export default function ProjectPage({
             <p className="text-sm text-accent-green font-semibold bg-accent-green/10 px-3 py-1 rounded-full">
               {project.status}
             </p>
+            {project.liveDemo && (
+              <a
+                href={project.liveDemo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 bg-bg-secondary text-text-dark rounded-lg hover:bg-accent-beige transition font-semibold border border-border"
+              >
+                Live Demo
+              </a>
+            )}
           </div>
           <h1 className="text-4xl md:text-5xl font-display text-text-dark mb-2">
             {project.title}
@@ -159,28 +169,16 @@ export default function ProjectPage({
           </ul>
         </div>
 
-        {(project.github || project.liveDemo) && (
+        {project.github && (
           <div className="flex flex-wrap gap-4 mb-16">
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3 bg-text-dark text-bg-primary rounded-lg hover:bg-accent-green transition font-semibold"
-              >
-                View on GitHub
-              </a>
-            )}
-            {project.liveDemo && (
-              <a
-                href={project.liveDemo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3 bg-bg-secondary text-text-dark rounded-lg hover:bg-accent-beige transition font-semibold border border-border"
-              >
-                Live Demo
-              </a>
-            )}
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3 bg-text-dark text-bg-primary rounded-lg hover:bg-accent-green transition font-semibold"
+            >
+              View on GitHub
+            </a>
           </div>
         )}
       </section>
