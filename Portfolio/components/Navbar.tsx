@@ -9,6 +9,11 @@ export default function Navbar() {
   const [copyLabel, setCopyLabel] = useState('Copy email');
   const [activeSection, setActiveSection] = useState('home');
   const pathname = usePathname();
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+  const sectionHref = (section: string) =>
+    pathname === '/' ? `#${section}` : `${basePath}/#${section}`;
+  const projectsHref =
+    pathname === '/' ? '#projects' : `${basePath}/projects/`;
 
   useEffect(() => {
     if (pathname !== '/') {
@@ -34,7 +39,12 @@ export default function Navbar() {
       });
     };
 
-    updateActiveSection();
+    const hashSection = window.location.hash.slice(1);
+    if (sections.some((section) => section.id === hashSection)) {
+      setActiveSection(hashSection);
+    } else {
+      updateActiveSection();
+    }
     window.addEventListener('scroll', updateActiveSection, { passive: true });
     window.addEventListener('resize', updateActiveSection);
     window.addEventListener('hashchange', updateActiveSection);
@@ -67,60 +77,54 @@ export default function Navbar() {
         </Link>
 
         <div className="order-3 flex basis-full flex-wrap items-center justify-center gap-x-1 gap-y-1 pb-1 lg:order-none lg:ml-auto lg:basis-auto lg:justify-start lg:pb-0">
-          <Link
-            href="/#home"
+          <a
+            href={sectionHref('home')}
             aria-current={activeSection === 'home' ? 'location' : undefined}
-            onClick={() => setActiveSection('home')}
-            className={`inline-flex items-center gap-1.5 px-2 py-2 text-xs transition-smooth sm:text-sm ${activeSection === 'home' ? 'font-semibold text-text-dark' : 'text-text-muted hover:text-text-dark'}`}
+            className={`inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium transition-smooth sm:text-sm ${activeSection === 'home' ? 'text-text-dark' : 'text-text-muted hover:text-text-dark'}`}
           >
             <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full bg-current ${activeSection === 'home' ? 'opacity-100' : 'opacity-0'}`} />
             Home
-          </Link>
-          <Link
-            href={pathname === '/' ? '#projects' : '/projects'}
+          </a>
+          <a
+            href={projectsHref}
             aria-current={activeSection === 'projects' ? 'location' : undefined}
-            onClick={() => setActiveSection('projects')}
-            className={`inline-flex items-center gap-1.5 px-2 py-2 text-xs transition-smooth sm:text-sm ${activeSection === 'projects' ? 'font-semibold text-text-dark' : 'text-text-muted hover:text-text-dark'}`}
+            className={`inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium transition-smooth sm:text-sm ${activeSection === 'projects' ? 'text-text-dark' : 'text-text-muted hover:text-text-dark'}`}
           >
             <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full bg-current ${activeSection === 'projects' ? 'opacity-100' : 'opacity-0'}`} />
             Work
-          </Link>
-          <Link
-            href="/#about"
+          </a>
+          <a
+            href={sectionHref('about')}
             aria-current={activeSection === 'about' ? 'location' : undefined}
-            onClick={() => setActiveSection('about')}
-            className={`inline-flex items-center gap-1.5 px-2 py-2 text-xs transition-smooth sm:text-sm ${activeSection === 'about' ? 'font-semibold text-text-dark' : 'text-text-muted hover:text-text-dark'}`}
+            className={`inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium transition-smooth sm:text-sm ${activeSection === 'about' ? 'text-text-dark' : 'text-text-muted hover:text-text-dark'}`}
           >
             <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full bg-current ${activeSection === 'about' ? 'opacity-100' : 'opacity-0'}`} />
             About
-          </Link>
-          <Link
-            href="/#skills"
+          </a>
+          <a
+            href={sectionHref('skills')}
             aria-current={activeSection === 'skills' ? 'location' : undefined}
-            onClick={() => setActiveSection('skills')}
-            className={`inline-flex items-center gap-1.5 px-2 py-2 text-xs transition-smooth sm:text-sm ${activeSection === 'skills' ? 'font-semibold text-text-dark' : 'text-text-muted hover:text-text-dark'}`}
+            className={`inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium transition-smooth sm:text-sm ${activeSection === 'skills' ? 'text-text-dark' : 'text-text-muted hover:text-text-dark'}`}
           >
             <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full bg-current ${activeSection === 'skills' ? 'opacity-100' : 'opacity-0'}`} />
             Skills
-          </Link>
-          <Link
-            href="/#education"
+          </a>
+          <a
+            href={sectionHref('education')}
             aria-current={activeSection === 'education' ? 'location' : undefined}
-            onClick={() => setActiveSection('education')}
-            className={`inline-flex items-center gap-1.5 px-2 py-2 text-xs transition-smooth sm:text-sm ${activeSection === 'education' ? 'font-semibold text-text-dark' : 'text-text-muted hover:text-text-dark'}`}
+            className={`inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium transition-smooth sm:text-sm ${activeSection === 'education' ? 'text-text-dark' : 'text-text-muted hover:text-text-dark'}`}
           >
             <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full bg-current ${activeSection === 'education' ? 'opacity-100' : 'opacity-0'}`} />
             Education
-          </Link>
-          <Link
-            href="/#contact"
+          </a>
+          <a
+            href={sectionHref('contact')}
             aria-current={activeSection === 'contact' ? 'location' : undefined}
-            onClick={() => setActiveSection('contact')}
-            className={`inline-flex items-center gap-1.5 px-2 py-2 text-xs transition-smooth sm:text-sm ${activeSection === 'contact' ? 'font-semibold text-text-dark' : 'text-text-muted hover:text-text-dark'}`}
+            className={`inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium transition-smooth sm:text-sm ${activeSection === 'contact' ? 'text-text-dark' : 'text-text-muted hover:text-text-dark'}`}
           >
             <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full bg-current ${activeSection === 'contact' ? 'opacity-100' : 'opacity-0'}`} />
             Contact
-          </Link>
+          </a>
           <Link
             href="/cv"
             aria-current={activeSection === 'cv' ? 'page' : undefined}
