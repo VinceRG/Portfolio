@@ -20,8 +20,8 @@ Portfolio/
 │   ├── profile.ts            ✓ Profile & skills (COMPLETED)
 │   └── projects.ts           ✓ All 5 projects (COMPLETED)
 ├── public/
-│   ├── vince/                📁 (Create & add profile photo)
-│   └── projects/             📁 (Add project screenshots)
+│   └── projects/             ✓ Clinic dashboard & Gabay map previews
+├── app/resume/page.tsx       ✓ Print-ready résumé (Save as PDF)
 ├── package.json              ✓ (COMPLETED)
 ├── tsconfig.json             ✓ (COMPLETED)
 ├── tailwind.config.ts        ✓ (COMPLETED)
@@ -39,22 +39,13 @@ npm install
 
 Takes ~2-3 minutes.
 
-### Step 2: Add Profile Photo
+### Step 2: Add More Project Images (Optional)
 
-1. Save your photo as `profile.jpg` (800x800px minimum)
-2. Place it in `/public/vince/profile.jpg`
-3. Update `data/profile.ts` if using different filename
+Clinic and Gabay previews are included in `/public/projects/`. To add screenshots for other projects, place them in that directory and update the matching `image` value in `data/projects.ts`. Projects without screenshots use a styled overview instead of a broken image.
 
-### Step 3: Add Project Screenshots
+### Step 3: Update Your Résumé Details
 
-1. Take screenshots of each project (800x600px minimum)
-2. Save as PNG or JPG
-3. Place in `/public/projects/`:
-   - thesis.png
-   - gabay.png
-   - ollama.png
-   - plantmate.png
-   - blender-poster.png
+The `/resume` page is generated from the profile, education, skills, and project data. Review `data/profile.ts` and `data/projects.ts`, then use **Print / Save as PDF** on the résumé page to export it.
 
 ### Step 4: Run Locally
 
@@ -156,10 +147,10 @@ npm install
 
 ✅ **Profile Page** — Bio, skills, education, strengths
 ✅ **Featured Projects** — 3 featured projects on home
-✅ **Projects Grid** — All 5 projects with filtering
+✅ **Projects Grid** — All 5 project summaries
 ✅ **Project Pages** — Individual pages with full details
 ✅ **Responsive Design** — Works on mobile, tablet, desktop
-✅ **Dark Theme** — Professional dark UI with blue accents
+✅ **Light/Dark Theme** — Persistent theme toggle, follows system preference by default
 ✅ **SEO Ready** — Metadata configured
 ✅ **Fast** — Next.js optimization included
 

@@ -6,8 +6,8 @@ export interface Project {
   problem: string;
   solution: string;
   techStack: string[];
-  image: string;
-  github: string;
+  image?: string;
+  github?: string;
   liveDemo?: string;
   status: "Active" | "Production-ready" | "Completed" | "Actively maintained";
   featured: boolean;
@@ -34,14 +34,14 @@ export const projects: Project[] = [
       "Jinja2",
       "HTML/CSS",
     ],
-    image: "/projects/thesis.png",
+    image: "/projects/thesis-dashboard.png",
     github: "https://github.com/VinceRG/THESIS_1",
     status: "Active",
     featured: true,
     learnings: [
       "Integrating demographic features (age, gender) improves prediction accuracy",
       "Real-world healthcare data requires careful handling of missing values and class imbalance",
-      "Started with placeholder logic; future versions will use genuine Random Forest predictions",
+      "Comparing forecasts against historical data helps verify whether the model adds value beyond a simple baseline",
     ],
     keyFeatures: [
       "Historical consultation data analysis",
@@ -87,31 +87,31 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "ollama",
-    title: "Local Ollama-Powered Admin Chatbot",
-    subtitle: "12-Tool Function-Calling System",
+    id: "clinic-assistant",
+    title: "DeteK Clinic Analytics Assistant",
+    subtitle: "Gemini-powered admin workflow chatbot",
     description:
-      "CPU-optimized chatbot using Ollama (qwen2.5:3b) with 12 integrated admin tools",
+      "Admin-only assistant that answers clinic operations questions through read-only data tools",
     problem:
-      "Need an internal admin chatbot for routine tasks without paying for cloud API calls.",
+      "Clinic administrators need a conversational way to inspect operational data while protecting patient information.",
     solution:
-      "Built a CPU-optimized chatbot using Ollama (qwen2.5:3b) with 12 integrated tools for admin workflows. The system prioritizes reliable function-calling over raw reasoning power.",
-    techStack: ["Python", "Ollama", "qwen2.5:3b", "REST API", "JSON"],
-    image: "/projects/ollama.png",
-    github: "https://github.com/VinceRG",
+      "Built a Gemini-backed assistant that calls manually declared, read-only clinic tools. Its instructions require evidence-based answers and prohibit revealing patient-identifying details.",
+    techStack: ["Python", "Google Gemini", "google-genai", "Function calling", "Flask"],
+    image: "/projects/clinic-assistant.png",
+    github: "https://github.com/VinceRG/THESIS_1",
     status: "Actively maintained",
     featured: true,
     learnings: [
-      "Tool-calling reliability is underrated when selecting LLMs; benchmark this explicitly",
-      "3B models need explicit, step-by-step instructions; generic prompts fail",
-      "CPU-only execution forced adoption of async processing and smart caching",
-      "Eliminated API costs at the tradeoff of higher latency (15-30 seconds acceptable)",
+      "Manually declared tool schemas preserve precise behavior for similar operations",
+      "Read-only tools limit the assistant to answering questions rather than changing records",
+      "Answers should distinguish recorded data from model forecasts and be honest about evidence",
+      "System prompts should explicitly prohibit returning patient-identifying information",
     ],
     keyFeatures: [
-      "12 integrated admin tools",
-      "Local LLM deployment (zero cloud costs)",
-      "REST API-based architecture",
-      "Reliable tool invocation despite smaller model size",
+      "Admin-only clinic analytics assistant",
+      "Gemini function calling through explicit tool schemas",
+      "Read-only access to clinic operations tools",
+      "Privacy and evidence-grounding instructions",
     ],
   },
   {
@@ -132,7 +132,7 @@ export const projects: Project[] = [
       "Vanilla JS",
       "Bluetooth",
     ],
-    image: "/projects/plantmate.png",
+    image: "/projects/plantmate-dashboard.png",
     github: "https://github.com/VinceRG/soil",
     status: "Completed",
     featured: false,
@@ -159,8 +159,7 @@ export const projects: Project[] = [
     solution:
       "Created extruded, beveled typography with glassmorphism effects, metallic PBR materials, and cinematic 3-point lighting rendered in Blender's Cycles engine.",
     techStack: ["Blender 3.0+", "Cycles", "PBR Materials", "3D Modeling"],
-    image: "/projects/blender-poster.png",
-    github: "#",
+    image: "/projects/blender-poster.jpg",
     status: "Completed",
     featured: false,
     learnings: [

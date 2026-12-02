@@ -5,14 +5,14 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-bg-secondary/50 border-t border-accent-green/10 mt-20">
+    <footer className="scroll-reveal bg-bg-secondary/50 border-t border-accent-green/10 mt-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Brand */}
           <div>
             <h3 className="text-text-dark font-display font-black text-lg mb-2">VINCE</h3>
             <p className="text-text-muted text-sm">
-              Backend Engineer • ML Systems • IoT Developer
+              {profile.title}
             </p>
           </div>
 
@@ -26,14 +26,6 @@ export default function Footer() {
                   className="text-text-muted hover:text-accent-green transition-smooth text-sm"
                 >
                   Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/projects"
-                  className="text-text-muted hover:text-accent-green transition-smooth text-sm"
-                >
-                  Projects
                 </Link>
               </li>
               <li>
@@ -69,6 +61,18 @@ export default function Footer() {
                   Email
                 </a>
               </li>
+              {profile.linkedin && (
+                <li>
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-text-muted hover:text-accent-green transition-smooth text-sm"
+                  >
+                    LinkedIn
+                  </a>
+                </li>
+              )}
               <li>
                 <a
                   href={`tel:${profile.phone}`}

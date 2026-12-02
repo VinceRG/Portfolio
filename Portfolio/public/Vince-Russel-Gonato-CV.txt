@@ -1,0 +1,42 @@
+VINCE RUSSEL H. GONATO
+
+Taytay, Rizal, Philippines | vincegonato48@gmail.com | github.com/VinceRG | linkedin.com/in/vince-russel-gonato-b7860243b
+
+Computer Science Student | Python, SQL, Machine Learning & Data Analysis
+
+PROFESSIONAL SUMMARY
+Fourth-year Computer Science student with hands-on experience in Python, SQL, machine learning, data analysis, and web development. Experienced in data preprocessing, feature engineering, predictive modeling, system documentation, and building practical backend systems. Skilled in debugging, requirements analysis, edge-case testing, and communicating technical solutions.
+
+TECHNICAL SKILLS
+- Programming Languages: Python, SQL, JavaScript, C++, HTML5, CSS3
+- Machine Learning & Data: scikit-learn, Pandas, NumPy, Random Forest, Feature Engineering, Data Preprocessing, Model Evaluation
+- Back-End & Databases: Flask, SQLAlchemy, MySQL, REST APIs, Relational Database Design, SQL Query Optimization
+- Tools & Platforms: Git, GitHub, VS Code, Docker, Vercel, Ollama, WebSockets
+- Additional Skills: Unit Debugging, Edge-Case Testing, Technical Documentation, Data Analysis
+
+PROJECT EXPERIENCE
+
+Smart Healthcare Clinic Management System with ML Consultation Forecasting
+Academic Thesis Project | Partner: Accudetek Health Diagnostics
+- Built a full-stack Flask clinic management application with MySQL and SQLAlchemy.
+- Developed a Random Forest model to forecast consultation demand and support resource planning.
+- Analyzed historical patient data using scikit-learn, Pandas, and NumPy.
+- Created system documentation covering application architecture, database design, features, and ML methodology.
+
+Gabay Emergency Response System
+Full-Stack Academic Project
+- Developed a Python and Flask emergency reporting platform with MySQL, geolocation mapping, and administrative dashboards.
+- Integrated an AI disaster assistance chatbot and real-time incident reporting workflows.
+- Implemented secure user management, incident severity tracking, and emergency coordinator tools.
+
+DeteK Clinic Analytics Assistant
+AI-Assisted Academic Project
+- Built an admin-only Gemini-powered assistant for evidence-based clinic operations analysis.
+- Configured explicit read-only tools and privacy instructions to prevent patient information disclosure.
+
+EDUCATION
+
+Pamantasan ng Lungsod ng Pasig
+Bachelor of Science in Computer Science | Expected Graduation: March 2027
+- President's Lister, 2023-2024
+- Dean's Lister, 3rd Year, 1st Semester

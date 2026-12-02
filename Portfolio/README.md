@@ -20,16 +20,16 @@ portfolio/
 │   ├── projects/
 │   │   ├── page.tsx         # Projects grid
 │   │   └── [slug]/page.tsx  # Individual project page
+│   ├── resume/page.tsx      # Print-ready résumé
 │   └── globals.css          # Global styles
 ├── components/
-│   ├── Navbar.tsx           # Navigation bar
+│   ├── Navbar.tsx           # Site navigation
+│   ├── PrintButton.tsx      # Résumé print control
 │   └── Footer.tsx           # Footer
 ├── data/
 │   ├── profile.ts           # Profile, bio, skills, education
 │   └── projects.ts          # All 5 projects
-├── public/
-│   ├── vince/               # Profile images
-│   └── projects/            # Project screenshots
+└── public/projects/         # Project previews
 ├── next.config.js
 ├── tailwind.config.ts
 └── tsconfig.json
@@ -106,28 +106,29 @@ Edit `data/profile.ts` to update:
 
 ## Deployment
 
-### Deploy to Vercel (Recommended)
+### Deploy to GitHub Pages
 
-1. Push to GitHub
-2. Connect repo to Vercel
-3. Auto-deploys on every git push
+The repository includes a GitHub Actions workflow that builds this app as a
+static site and deploys it to GitHub Pages when changes are pushed to `main`.
+In the repository settings, set **Pages → Build and deployment → Source** to
+**GitHub Actions**. The portfolio will be available at
+`https://vincerg.github.io/Portfolio/`.
 
-```bash
-git add .
-git commit -m "Initial portfolio"
-git push
-```
+The app is configured for the repository's `/Portfolio` Pages path in the
+workflow; local development continues to use the root path.
 
 ## Features
 
 ✅ Responsive design (mobile, tablet, desktop)
-✅ Dark theme with blue accent
+✅ Light/dark theme toggle with saved preference
 ✅ Featured projects on home page
-✅ Projects grid with filtering
+✅ Project grid with detail pages and source links
 ✅ Individual project pages with full details
 ✅ Skills, education, and strengths sections
 ✅ SEO optimized metadata
 ✅ Fast performance (Next.js optimized)
+✅ Print-ready résumé page (browser Save as PDF)
+✅ Project previews sourced from related repositories
 
 ## Customization
 

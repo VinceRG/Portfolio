@@ -1,3 +1,12 @@
+import type { LucideIcon } from "lucide-react";
+import {
+  Bot,
+  CircleDollarSign,
+  Radio,
+  Search,
+  Settings,
+} from "lucide-react";
+
 export interface Profile {
   name: string;
   title: string;
@@ -7,7 +16,7 @@ export interface Profile {
   phone: string;
   github: string;
   linkedin?: string;
-  profileImage: string;
+  profileImage?: string;
   resumeUrl?: string;
   openToRoles: string[];
   strengths: Strength[];
@@ -16,24 +25,23 @@ export interface Profile {
 export interface Strength {
   title: string;
   description: string;
-  icon?: string;
+  icon: LucideIcon;
 }
 
 export const profile: Profile = {
   name: "Vince Russel H. Gonato",
-  title: "Backend Engineer • ML Systems • IoT Developer",
+  title: "Computer Science Student • Backend • Applied ML • IoT",
   tagline: "Building practical technology for real-world problems",
-  bio: "4th-year Computer Science student at Pamantasan ng Lungsod ng Pasig. I specialize in backend engineering, machine learning systems, and IoT development. I've shipped a healthcare forecasting system, an emergency response platform, and AI chatbots running locally (zero cloud costs). I'm interested in roles combining backend engineering with machine learning.",
+  bio: "I’m a Computer Science student at Pamantasan ng Lungsod ng Pasig, expected to graduate in 2027. I work across backend development, applied machine learning, and IoT, and I’m interested in junior software roles where I can build practical, reliable systems.",
 
   // Contact
   email: "vincegonato48@gmail.com",
   phone: "+63 991 698 0114",
   github: "https://github.com/VinceRG",
-  linkedin: "https://linkedin.com/in/vince-gonato",
+  linkedin: "https://www.linkedin.com/in/vince-russel-gonato-b7860243b",
 
   // Assets
-  profileImage: "/vince/profile.jpg",
-  resumeUrl: "/resume.pdf",
+  resumeUrl: "/cv",
 
   // What you're looking for
   openToRoles: [
@@ -49,30 +57,30 @@ export const profile: Profile = {
       title: "Backend Engineering",
       description:
         "Python/Flask systems, database design, API development",
-      icon: "⚙️",
+      icon: Settings,
     },
     {
       title: "ML Engineering",
       description:
         "Design and train models for real-world problems, not just Jupyter notebooks",
-      icon: "🤖",
+      icon: Bot,
     },
     {
       title: "Embedded Systems & IoT",
       description:
         "Hardware-software integration, Bluetooth, real-time telemetry",
-      icon: "📡",
+      icon: Radio,
     },
     {
       title: "Honest Reflection",
       description: "Learn from failures; document what I'd do differently",
-      icon: "🔍",
+      icon: Search,
     },
     {
       title: "Cost-Conscious",
       description:
         "Prefer local solutions (Ollama, IoT) over cloud dependency when appropriate",
-      icon: "💰",
+      icon: CircleDollarSign,
     },
   ],
 };
